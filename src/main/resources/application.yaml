@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: trade-portfolio
+    
+  data:
+      redis:
+        host: localhost
+        port: 6380
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/trading
+    username: postgres
+    password: postgres
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+  kafka:
+    bootstrap-servers: localhost:9094
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 2147483647
+      properties:
+        enable.idempotence: true
+        max.in.flight.requests.per.connection: 5
+    consumer:
+      group-id: trading-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+        spring.json.trusted.packages: "com.demo.trade_portfolio.model.kafka"
+    listener:
+      ack-mode: record
+      
+massive:
+  api:
+    key: 4jw9EX_uQVblqljdNNqcuMNyCdYXer4G
+    base-url: https://api.massive.com
+
+app:
+  supported-symbols: AAPL,MSFT,GOOGL,NVDA,META,AMZN,JPM,GS,BAC,MS,BNPQY,TSLA,NFLX,DIS,XOM,JNJ
+  price-poll-interval-ms: 60000
+  seed:
+    delay-ms: 90000
+  kafka:
+    topics:
+      trades-raw: trades.raw.topic
+      prices-live: prices.live.topic
+      trades-dlq: trades.dlq.topic

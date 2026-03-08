@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+massive:
+  api:
+    key: test-key
+    base-url: http://localhost
+
+app:
+  supported-symbols: AAPL
+  price-poll-interval-ms: 3600000
+  seed:
+    delay-ms: 3600000
+  kafka:
+    topics:
+      trades-raw: trades.raw.topic
+      prices-live: prices.live.topic
