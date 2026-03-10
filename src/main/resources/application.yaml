@@ -1,7 +1,7 @@
 spring:
   application:
     name: trade-portfolio
-    
+
   data:
       redis:
         host: localhost
@@ -25,8 +25,7 @@ spring:
       acks: all
       retries: 2147483647
       properties:
-        enable.idempotence: true
-        max.in.flight.requests.per.connection: 5
+        enable.idempotence: true       
     consumer:
       group-id: trading-group
       auto-offset-reset: earliest
@@ -38,6 +37,14 @@ spring:
     listener:
       ack-mode: record
       
+logging:
+  file:
+    name: /Users/parul/trade-portfolio/logs/app.log
+
+jwt:
+  secret: "404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970"
+  expiration-ms: 86400000
+
 massive:
   api:
     key: 4jw9EX_uQVblqljdNNqcuMNyCdYXer4G

@@ -46,6 +46,13 @@ public class TradeConsumer {
                 event.getTradeId(), event.getAccountId(),
                 event.getSymbol(), event.getSide(), event.getQuantity());
 
+        // try {
+        //     System.out.println(">>> SLEEPING - kill me now to test redelivery");
+        //     Thread.sleep(15000); // 15 second window to kill the app
+        // } catch (InterruptedException e) {
+        //     Thread.currentThread().interrupt();
+        // }
+
         // Step 1: Persist trade to PostgreSQL — primary key (trade_id) constraint
         // catches duplicates. Kafka at-least-once delivery can redeliver a message;
         // a second insert of the same tradeId will throw DataIntegrityViolationException.
